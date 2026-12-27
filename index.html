@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7e8ed">
+  <meta name="description" content="Your personal 2027 vision binder: goals, daily tasks, savings and journal.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>My 2027 Vision Binder</title>
+  <style>
+    :root{--pink:#d99caf;--pink2:#f5e5ea;--rose:#9d6275;--cream:#fffaf7;--gold:#b99758;--ink:#49363d;--muted:#8b777e;--line:#eedde2;--shadow:0 12px 34px #70425212}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#fffaf8,#f8edf0 55%,#fff9f1);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,textarea,select{font:inherit} button{cursor:pointer}
+    .shell{max-width:1100px;margin:auto;padding:18px 16px 50px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 20px}
+    .brand{display:flex;gap:11px;align-items:center}.mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#f7dce4,#fff7e9);display:grid;place-items:center;color:var(--rose);font-size:23px;box-shadow:var(--shadow)}
+    h1,h2,h3,p{margin-top:0} h1{font:500 clamp(26px,5vw,42px)/1.1 Georgia,serif;letter-spacing:-.6px;margin:0;color:#754b5b}
+    .eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}
+    .sub{color:var(--muted);font-size:13px;margin:5px 0 0}
+    .date-pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--rose);font-size:12px;white-space:nowrap}
+    .hero{border:1px solid #eedce2;border-radius:26px;padding:clamp(20px,4vw,38px);background:linear-gradient(115deg,#f8e7ec 0%,#fffaf6 62%,#f5eadb 100%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"✧";position:absolute;right:8%;top:7%;font:90px Georgia;color:#c49d6440}
+    .hero h2{font:500 clamp(28px,5vw,46px)/1.12 Georgia,serif;max-width:650px;color:#764e5e;margin:10px 0}
+    .hero p{color:#846b73;max-width:580px;margin-bottom:18px}
+    .hero-foot{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #e6cbd4;background:#ffffffa8;border-radius:99px;padding:7px 11px;color:#895d6c;font-size:11px;font-weight:650}
+    nav{display:flex;gap:7px;overflow:auto;padding:18px 0 14px;scrollbar-width:none}nav button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;color:#866b74;white-space:nowrap;font-size:13px}nav button.active{background:#9e687b;color:white;border-color:#9e687b}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:#fffdfc;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}
+    .card h3{font:500 21px Georgia,serif;color:#805365;margin:0 0 5px}.muted{color:var(--muted);font-size:12px}.metric{font:500 29px Georgia,serif;color:#85586a}.metric-label{font-size:11px;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fcf4f5;border:1px solid #f1e2e6;border-radius:15px;padding:13px}
+    .progress{height:8px;background:#f3e8eb;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#d99caf,#b98d62);border-radius:20px}
+    .goal{padding:13px 0;border-bottom:1px solid #f3e8eb}.goal:last-child{border:0}.goal-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.goal-name{font-weight:650;font-size:13px}.goal-date{font-size:11px;color:var(--muted);margin:3px 0 9px}.goal input[type=range]{width:100%;accent-color:#bd8295}
+    .task{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #f3e8eb}.task:last-child{border:0}.task input{accent-color:#a86d81;width:18px;height:18px;margin-top:2px}.task strong{font-size:13px;display:block}.task small{color:var(--muted);font-size:11px}
+    .btn{border:0;border-radius:12px;padding:10px 14px;background:#9f6a7d;color:white;font-weight:650;font-size:12px}.btn.secondary{background:#f8edf0;color:#88586a;border:1px solid #eedce2}.btn.gold{background:#b99758;color:white}.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .field{display:grid;gap:5px;margin:12px 0}.field label{font-size:12px;color:#765965;font-weight:650}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:#fffaf9;color:var(--ink);outline-color:#d99caf}.field textarea{min-height:100px;resize:vertical}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{background:#fff7e9;border:1px solid #f0e2c4;color:#806b46;border-radius:13px;padding:12px;font-size:12px}
+    .vision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vision-tile{border-radius:15px;min-height:135px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(145deg,#f7e4ea,#fff9ef);border:1px solid #efdee2;overflow:hidden;position:relative}.vision-tile:nth-child(2){background:linear-gradient(145deg,#f4eadb,#fff9f6)}.vision-tile:nth-child(3){background:linear-gradient(145deg,#f8e9ed,#f5e9df)}.vision-tile b{font:500 18px Georgia,serif;color:#795162}.vision-tile span{font-size:11px;color:#866f76}
+    .streak-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.streak-stat{background:#fcf4f5;border:1px solid #f1e2e6;border-radius:14px;padding:12px}.streak-number{font:500 25px Georgia,serif;color:#9d6275}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.calendar span{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:#fbf4f5;color:#967b84;font-size:11px}.calendar span.done{background:#dca8b8;color:#fff;font-weight:800}.calendar span.today{outline:2px solid #b99758;outline-offset:1px}.calendar span.blank{background:transparent}
+    .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photo-grid img{width:100%;height:130px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+    .hidden{display:none!important}.view{display:none}.view.active{display:block}.foot{text-align:center;color:#a38d94;font-size:11px;padding:24px 0 0}
+    @media(max-width:720px){.span-8,.span-4,.span-6{grid-column:span 12}.stats{grid-template-columns:repeat(3,1fr)}.vision-grid{grid-template-columns:1fr 1fr}.photo-grid img{height:105px}header{align-items:flex-start}.date-pill{font-size:10px}}
+    @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.hero{border-radius:20px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><div class="mark">✿</div><div><div class="eyebrow">The year of becoming</div><h1>2027 Vision Binder</h1><p class="sub">Discipline · Independence · Excellence</p></div></div>
+    <div class="date-pill" id="todayLabel"></div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Your 2027 chapter</div>
+    <h2>She believed. She planned. She achieved.</h2>
+    <p>A calm, focused space to turn your biggest goals into small actions — one day at a time.</p>
+    <div class="hero-foot"><span class="chip">♡ Pink luxury</span><span class="chip">✧ Blush · Cream · Gold</span><span class="chip">5 personal pillars</span></div>
+  </section>
+  <nav id="nav">
+    <button class="active" data-view="overview">Overview</button><button data-view="goals">Goals</button><button data-view="daily">Daily plan</button><button data-view="money">Money</button><button data-view="journal">Journal</button><button data-view="vision">Vision board</button>
+  </nav>
+
+  <main>
+    <section class="view active" id="overview">
+      <div class="grid">
+        <article class="card span-12"><h3>Your progress at a glance</h3><p class="muted">Update each section as your real-world progress changes.</p><div class="stats">
+          <div class="stat"><div class="metric" id="incomeMetric">₹0</div><div class="metric-label">Monthly income</div></div>
+          <div class="stat"><div class="metric" id="savingsMetric">₹0</div><div class="metric-label">Savings balance</div></div>
+          <div class="stat"><div class="metric" id="overallMetric">0%</div><div class="metric-label">Average goal progress</div></div>
+        </div></article>
+        <article class="card span-8"><h3>Five pillars</h3><p class="muted">Your 2027 goals and deadlines.</p><div id="overviewGoals"></div></article>
+        <article class="card span-4"><h3>Today's focus</h3><p class="muted" id="overviewDate"></p><div id="taskSummary"></div><div class="btn-row"><button class="btn" data-goto="daily">Open daily plan</button></div></article>
+        <article class="card span-12"><div class="notice"><b>A realistic note:</b> ₹10,000/month by February 1 and a paid internship by March 1 are ambitious starting-from-zero targets. Track applications, projects and genuine earnings; never pay a fee to get an internship. Your wellbeing goal focuses on healthy routines, not a promised height outcome.</div></article>
+      </div>
+    </section>
+
+    <section class="view" id="goals">
+      <article class="card"><h3>Goal control center</h3><p class="muted">Move the sliders to record your progress. Percentages are self-reported.</p><div id="goalControls"></div><div class="btn-row"><button class="btn secondary" id="resetGoals">Reset progress</button></div></article>
+    </section>
+
+    <section class="view" id="daily">
+      <div class="grid">
+        <article class="card span-8"><h3>Exactly three tasks today</h3><p class="muted" id="dailyDate"></p><div id="dailyTasks"></div><div class="btn-row"><button class="btn secondary" id="resetTasks">Reset today's checks</button></div></article>
+        <article class="card span-4"><h3>Daily score</h3><div class="metric" id="dailyScore">0/3</div><div class="progress"><i id="dailyBar" style="width:0%"></i></div><p class="muted" id="dailyMessage">Start with one small win.</p><div class="field"><label for="screenGoal">Phone-free focus session</label><select id="screenGoal"><option>15 minutes</option><option selected>30 minutes</option><option>45 minutes</option><option>60 minutes</option></select></div><div class="notice">Put your phone out of reach during study blocks. Turn off non-essential notifications and keep social apps out of your study space.</div></article>
+        <article class="card span-12"><h3>🔥 Consistency streak</h3><p class="muted">Complete all three tasks in a day to earn that day's streak. Opening the app does not count.</p><div class="streak-stats"><div class="streak-stat"><div class="streak-number" id="currentStreak">0</div><div class="metric-label">Current streak</div></div><div class="streak-stat"><div class="streak-number" id="longestStreak">0</div><div class="metric-label">Longest streak</div></div><div class="streak-stat"><div class="streak-number" id="totalDays">0</div><div class="metric-label">Successful days</div></div></div><b style="font-size:12px;color:#805365" id="streakMessage">Your first completed day starts your streak.</b><div class="calendar" id="streakCalendar" aria-label="This month's completion calendar"></div><p class="muted" style="margin:8px 0 0">Pink days = all 3 tasks completed. Your history is stored on this device.</p></article>
+      </div>
+    </section>
+
+    <section class="view" id="money">
+      <div class="grid">
+        <article class="card span-6"><h3>Income tracker</h3><p class="muted">Monthly earning target: ₹10,000</p><div class="field"><label for="incomeInput">Current monthly income (₹)</label><input id="incomeInput" type="number" min="0" step="100" placeholder="0"></div><div class="progress"><i id="incomeBar" style="width:0%"></i></div><p class="muted" id="incomeText">0% of monthly target</p></article>
+        <article class="card span-6"><h3>Savings tracker</h3><p class="muted">Monthly savings target: ₹10,000 once income begins.</p><div class="field"><label for="savingsInput">Current savings balance (₹)</label><input id="savingsInput" type="number" min="0" step="100" placeholder="0"></div><div class="progress"><i id="savingsBar" style="width:0%"></i></div><p class="muted" id="savingsText">0% of savings target</p></article>
+        <article class="card span-12"><h3>Skill-to-income plan</h3><p class="muted">Chosen focus: web development · Free learning resources only</p><div class="two"><div class="field"><label for="skillSelect">Current skill focus</label><select id="skillSelect"><option>Web development</option><option>AI tools and automation</option><option>Graphic design</option><option>Other digital skills</option></select></div><div class="field"><label for="applications">Internship applications sent</label><input id="applications" type="number" min="0" step="1" placeholder="0"></div></div><div class="notice">Build two or three demonstrable projects, publish a portfolio, then apply consistently. Keep a record of employer, role, date and response.</div></article>
+      </div>
+    </section>
+
+    <section class="view" id="journal">
+      <article class="card"><h3>Daily journal</h3><p class="muted">Your entries are saved on this device in this browser.</p><div class="field"><label for="journalDate">Entry date</label><input id="journalDate" type="date"></div><div class="field"><label for="journalText">What did I learn? What challenged me? What will I improve?</label><textarea id="journalText" placeholder="Write honestly. Small progress counts."></textarea></div><div class="field"><label for="journalWins">Three things I'm proud of</label><textarea id="journalWins" placeholder="1.&#10;2.&#10;3."></textarea></div><div class="btn-row"><button class="btn" id="saveJournal">Save journal entry</button><button class="btn secondary" id="exportJournal">Export journal</button></div><p class="muted" id="journalStatus" aria-live="polite"></p><div class="field"><label for="journalHistory">Saved entries</label><select id="journalHistory"><option value="">Choose a saved date</option></select></div></article>
+    </section>
+
+    <section class="view" id="vision">
+      <article class="card"><h3>Your vision board</h3><p class="muted">Your themes, with space for your own inspiration images.</p><div class="vision-grid">
+        <div class="vision-tile"><b>Financial independence</b><span>Earn · Save · Learn</span></div>
+        <div class="vision-tile"><b>Academic excellence</b><span>BCA · 90%+ · MCA Japan</span></div>
+        <div class="vision-tile"><b>Career experience</b><span>Projects · Internship · Skills</span></div>
+        <div class="vision-tile"><b>Healthy wellbeing</b><span>Rest · Movement · Routine</span></div>
+        <div class="vision-tile"><b>Confidence</b><span>Speak · Practice · Grow</span></div>
+        <div class="vision-tile"><b>Knowledge</b><span>Read · Explore · Create</span></div>
+      </div><div class="field"><label for="photoUpload">Add personal or saved inspiration photos</label><input id="photoUpload" type="file" accept="image/*" multiple></div><div class="photo-grid" id="photoGrid"></div><p class="muted">Images are stored locally in this browser. Large uploads may use significant device storage.</p></article>
+    </section>
+  </main>
+  <footer class="foot">Made for your 2027 chapter · Your progress stays in this browser on this device.</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const goals=[
+ {name:"Earn ₹10,000 per month",date:"February 1, 2027"},
+ {name:"Score 90%+ in BCA",date:"December 31, 2027"},
+ {name:"Secure a paid internship",date:"March 1, 2027"},
+ {name:"Build a healthy wellbeing routine",date:"Start January 1, 2027"},
+ {name:"Improve confidence and communication",date:"June 1, 2027"}
+];
+const defaults={progress:[0,0,0,0,0],income:0,savings:0,applications:0,skill:"Web development",screenGoal:"30 minutes",journals:{},photos:[],daily:{}};
+let state={...defaults,...load()};
+function load(){try{return JSON.parse(localStorage.getItem("visionBinder2027")||"{}")}catch{return {}}}
+function save(){try{localStorage.setItem("visionBinder2027",JSON.stringify(state))}catch(e){alert("Storage is full. Remove a few vision-board photos and try again.")}}
+const today=()=>new Date().toLocaleDateString("en-CA");
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+function currentDay(){const d=today();if(!state.daily[d])state.daily[d]={checks:[false,false,false]};return state.daily[d]}
+function tasks(){return [
+ ["Academic excellence","Complete one focused BCA study session and revise your notes.","Study"],
+ ["Career building","Spend one focused hour learning web development or improving a portfolio project.","Build"],
+ ["Wellbeing & confidence","Do enjoyable physical activity and practice communication for 10 minutes.","Grow"]
+]}
+function setView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===v));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>setView(b.dataset.goto));
+$("#todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+$("#overviewDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+$("#dailyDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+function renderGoals(){
+ $("#overviewGoals").innerHTML=goals.map((g,i)=>`<div class="goal"><div class="goal-top"><span class="goal-name">${g.name}</span><b>${state.progress[i]||0}%</b></div><div class="goal-date">${g.date}</div><div class="progress"><i style="width:${state.progress[i]||0}%"></i></div></div>`).join("");
+ $("#goalControls").innerHTML=goals.map((g,i)=>`<div class="goal"><div class="goal-top"><span class="goal-name">${g.name}</span><b id="pct${i}">${state.progress[i]||0}%</b></div><div class="goal-date">Target: ${g.date}</div><input aria-label="Progress for ${g.name}" type="range" min="0" max="100" step="5" value="${state.progress[i]||0}" data-goal="${i}"></div>`).join("");
+ document.querySelectorAll("[data-goal]").forEach(el=>el.oninput=()=>{let i=+el.dataset.goal;state.progress[i]=+el.value;$("#pct"+i).textContent=el.value+"%";save();renderOverview()});
+}
+function completedDates(){return Object.keys(state.daily||{}).filter(date=>{let checks=state.daily[date]?.checks||[];return checks.length===3&&checks.every(Boolean)}).sort()}
+function streakStats(){
+ const dates=completedDates(),set=new Set(dates);
+ let cursor=new Date(today()+"T12:00:00");
+ if(!set.has(today()))cursor.setDate(cursor.getDate()-1);
+ let current=0;
+ while(set.has(cursor.toLocaleDateString("en-CA"))){current++;cursor.setDate(cursor.getDate()-1)}
+ let longest=0,run=0,previous=null;
+ for(const date of dates){const d=new Date(date+"T12:00:00");if(previous){const gap=(d-previous)/86400000;run=gap===1?run+1:1}else run=1;longest=Math.max(longest,run);previous=d}
+ return {current,longest,total:dates.length,set};
+}
+function renderStreak(){
+ const s=streakStats();
+ $("#currentStreak").textContent=s.current;$("#longestStreak").textContent=s.longest;$("#totalDays").textContent=s.total;
+ const todayDone=s.set.has(today());
+ $("#streakMessage").textContent=todayDone?"Today's streak is secured. Come back tomorrow for the next day.":(s.current>0?`You have a ${s.current}-day streak. Complete all three tasks today to keep it going.`:"Complete all three tasks today to start your streak.");
+ const now=new Date(),year=now.getFullYear(),month=now.getMonth(),first=new Date(year,month,1),days=new Date(year,month+1,0).getDate();
+ const offset=(first.getDay()+6)%7;
+ const labels=["M","T","W","T","F","S","S"];
+ let cells=labels.map(x=>`<span class="blank" style="font-weight:800">${x}</span>`).join("");
+ for(let i=0;i<offset;i++)cells+='<span class="blank"></span>';
+ for(let day=1;day<=days;day++){const date=new Date(year,month,day).toLocaleDateString("en-CA");cells+=`<span class="${s.set.has(date)?"done ":""}${date===today()?"today":""}">${day}</span>`}
+ $("#streakCalendar").innerHTML=cells;
+}
+function renderDaily(){
+ const d=currentDay(),ts=tasks();
+ $("#dailyTasks").innerHTML=ts.map((t,i)=>`<label class="task"><input type="checkbox" data-task="${i}" ${d.checks[i]?"checked":""}><span><strong>${t[0]}</strong><small>${t[1]}</small></span></label>`).join("");
+ document.querySelectorAll("[data-task]").forEach(el=>el.onchange=()=>{d.checks[+el.dataset.task]=el.checked;save();renderDaily();renderOverview()});
+ const count=d.checks.filter(Boolean).length;$("#dailyScore").textContent=count+"/3";$("#dailyBar").style.width=(count/3*100)+"%";$("#dailyMessage").textContent=count===3?"All three tasks complete. Excellent execution.":count===0?"Start with one small win.":`${3-count} task${3-count===1?"":"s"} left. Keep it manageable.`;
+ renderStreak();
+ $("#taskSummary").innerHTML=`<div class="metric">${count}/3</div><p class="muted">tasks completed today</p><div class="progress"><i style="width:${count/3*100}%"></i></div>`;
+}
+function renderOverview(){
+ $("#incomeMetric").textContent=money(state.income);$("#savingsMetric").textContent=money(state.savings);
+ $("#overallMetric").textContent=Math.round(state.progress.reduce((a,b)=>a+b,0)/5)+"%";
+}
+function renderMoney(){
+ $("#incomeInput").value=state.income||"";$("#savingsInput").value=state.savings||"";$("#applications").value=state.applications||0;$("#skillSelect").value=state.skill||"Web development";$("#screenGoal").value=state.screenGoal||"30 minutes";
+ let ip=Math.min(100,(state.income/10000)*100),sp=Math.min(100,(state.savings/10000)*100);
+ $("#incomeBar").style.width=ip+"%";$("#incomeText").textContent=Math.round(ip)+"% of ₹10,000 monthly income target";
+ $("#savingsBar").style.width=sp+"%";$("#savingsText").textContent=Math.round(sp)+"% of ₹10,000 savings target";
+}
+["incomeInput","savingsInput","applications"].forEach(id=>$("#"+id).oninput=e=>{let key={incomeInput:"income",savingsInput:"savings",applications:"applications"}[id];state[key]=Math.max(0,Number(e.target.value)||0);save();renderMoney();renderOverview()});
+$("#skillSelect").onchange=e=>{state.skill=e.target.value;save()};$("#screenGoal").onchange=e=>{state.screenGoal=e.target.value;save()};
+$("#resetGoals").onclick=()=>{if(confirm("Reset all five goal progress values?")){state.progress=[0,0,0,0,0];save();renderGoals();renderOverview()}};
+$("#resetTasks").onclick=()=>{if(confirm("Clear today's three task checks?")){currentDay().checks=[false,false,false];save();renderDaily()}};
+function journalLoad(date){const j=state.journals[date]||{text:"",wins:""};$("#journalText").value=j.text;$("#journalWins").value=j.wins}
+$("#journalDate").value=today();$("#journalDate").onchange=()=>journalLoad($("#journalDate").value);
+function renderJournalHistory(){let dates=Object.keys(state.journals).sort().reverse();$("#journalHistory").innerHTML='<option value="">Choose a saved date</option>'+dates.map(d=>`<option value="${d}">${d}</option>`).join("")}
+$("#saveJournal").onclick=()=>{let date=$("#journalDate").value||today();state.journals[date]={text:$("#journalText").value,wins:$("#journalWins").value};save();renderJournalHistory();$("#journalStatus").textContent="Saved on this device for "+date+"."};
+$("#journalHistory").onchange=()=>{if($("#journalHistory").value){$("#journalDate").value=$("#journalHistory").value;journalLoad($("#journalDate").value)}};
+$("#exportJournal").onclick=()=>{let content=Object.entries(state.journals).sort().map(([d,j])=>`${d}\n${j.text}\n\nWins:\n${j.wins}\n\n---`).join("\n");download("my-2027-journal.txt",content)};
+function download(name,text){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$("#photoUpload").onchange=async e=>{let files=[...e.target.files];for(const f of files){if(!f.type.startsWith("image/"))continue;if(f.size>2*1024*1024){alert(f.name+" is over 2 MB. Choose a smaller image.");continue}let data=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});state.photos.push(data)}save();renderPhotos();e.target.value=""};
+function renderPhotos(){$("#photoGrid").innerHTML=state.photos.map((p,i)=>`<div style="position:relative"><img src="${p}" alt="Personal vision board photo ${i+1}"><button data-remove="${i}" aria-label="Remove photo" style="position:absolute;right:5px;top:5px;border:0;border-radius:50%;background:#fff;color:#805365;width:25px;height:25px">×</button></div>`).join("");document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{state.photos.splice(+b.dataset.remove,1);save();renderPhotos()})}
+function renderAll(){renderGoals();renderDaily();renderOverview();renderMoney();renderJournalHistory();journalLoad(today());renderPhotos()}
+renderAll();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
